@@ -19,6 +19,7 @@ class Program {
         IDay? selectedDay = day switch {
             1 => new Days.Day01(),
             2 => new Days.Day02(),
+            3 => new Days.Day03(),
             // Add days: XX => new Days.DayXX()
             _ => null
         };
