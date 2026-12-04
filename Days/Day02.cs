@@ -9,7 +9,7 @@ class Day02() : Day<string>(2) {
         return ParseText(InputFile);
     }
 
-    private IEnumerable<char> ColorGenerator(string sequence) {
+    private static IEnumerable<char> ColorGenerator(string sequence) {
         int index = 0;
 
         while (true) {

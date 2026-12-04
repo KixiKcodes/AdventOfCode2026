@@ -9,10 +9,10 @@ class Day01() : Day<Dictionary<int, int>>(1) {
 
         foreach (string line in lines) {
             int id = int.Parse(line);
-            if (!idFrequencies.ContainsKey(id))
+            if (!idFrequencies.TryGetValue(id, out int value))
                 idFrequencies.Add(id, 1);
             else
-                idFrequencies[id]++;
+                idFrequencies[id] = ++value;
         }
         return idFrequencies;
     }

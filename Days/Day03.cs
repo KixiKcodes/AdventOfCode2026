@@ -26,12 +26,12 @@ class Day03() : Day<Grid<char>>(3) {
     public override object PartTwo(Grid<char> map) {
         int result = 0;
         List<Position> vertices = [];
-        
+
         for (int r = 0; r < map.Height; r++)
             for (int c = 0; c < map.Width; c++)
                 if (map[r, c] == '#')
                     vertices.Add(new(r, c));
-        
+
         for (int i = 0; i < vertices.Count; i++) {
             Position p1 = vertices[i];
             for (int j = i + 1; j < vertices.Count; j++) {
