@@ -21,11 +21,11 @@ class Day05() : Day<List<Button>>(5) {
 
         foreach (string button in buttons) {
             if (button.Length == 1 && char.IsDigit(button[0]))
-                parsedButtons.Add(new(Op.App,  int.Parse(button), null));
+                parsedButtons.Add(new(Op.App, int.Parse(button), null));
             else if (button[0] == '*')
-                parsedButtons.Add(new(Op.Mult,  int.Parse($"{button[1]}"), null));
+                parsedButtons.Add(new(Op.Mult, int.Parse($"{button[1]}"), null));
             else if (button[0] == '/')
-                parsedButtons.Add(new(Op.Div,  int.Parse($"{button[1]}"), null));
+                parsedButtons.Add(new(Op.Div, int.Parse($"{button[1]}"), null));
             else if (button == "oct")
                 parsedButtons.Add(new(Op.Oct, null, null));
             else if (button == "bksp")
@@ -52,7 +52,7 @@ class Day05() : Day<List<Button>>(5) {
                     Op.Mult => currentAnswer * button.A!.Value,
                     Op.Div => currentAnswer / button.A!.Value,
                     Op.Repl => int.Parse(currentAnswer.ToString().Replace((char)('0' + button.A!.Value), (char)('0' + button.B!.Value))),
-                    Op.Oct  => int.Parse(Convert.ToString(currentAnswer, 8)),
+                    Op.Oct => int.Parse(Convert.ToString(currentAnswer, 8)),
                     Op.Bksp => currentAnswer / 10,
                     _ => throw new Exception()
                 };
@@ -66,7 +66,7 @@ class Day05() : Day<List<Button>>(5) {
     }
 
     public override object PartTwo(List<Button> microwave) {
-        HashSet<int> answers = [0];
+        HashSet<int> answers = [];
         Queue<int> queue = new();
         queue.Enqueue(0);
 
@@ -79,7 +79,7 @@ class Day05() : Day<List<Button>>(5) {
                     Op.Mult => currentAnswer * button.A!.Value,
                     Op.Div => currentAnswer / button.A!.Value,
                     Op.Repl => int.Parse(currentAnswer.ToString().Replace((char)('0' + button.A!.Value), (char)('0' + button.B!.Value))),
-                    Op.Oct  => int.Parse(Convert.ToString(currentAnswer, 8)),
+                    Op.Oct => int.Parse(Convert.ToString(currentAnswer, 8)),
                     Op.Bksp => currentAnswer / 10,
                     _ => throw new Exception()
                 };
