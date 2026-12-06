@@ -19,11 +19,11 @@ class Day04() : Day<List<string>>(4) {
                 int remainder = barcode.Length % chunkSize;
                 int paddedLength = remainder == 0 ? barcode.Length : barcode.Length + (chunkSize - remainder);
 
-                List<string> chunks = [.. barcode.PadRight(paddedLength, '?').Chunk(chunkSize).Select(c => new string(c))];
+                List<string> chunks = [.. barcode.PadRight(paddedLength, '?').Chunk(chunkSize).Select(c => new string(c))]; 
                 optimized = new char[chunkSize];
 
                 for (int i = 0; i < chunkSize; i++) {
-                    List<char> columnChars = [.. chunks.Select(c => c[i]).Where(ch => ch != '?').Distinct()];
+                    List<char> columnChars = [.. chunks.Select(c => c[i]).Where(c => c != '?').Distinct()];
 
                     if (columnChars.Count > 1) {
                         conflict = true;
