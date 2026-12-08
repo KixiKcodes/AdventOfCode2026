@@ -109,11 +109,42 @@ public static class Utils {
                 for (int c = 0; c < Cols; c++) {
                     if (augmentedCols > 0 && c == Cols - augmentedCols)
                         Console.Write(" | ");
-                    Console.Write($"{data[r, c],10:0.####}");
+                    Console.Write($"{data[r, c]} ");
                 }
                 Console.WriteLine(" ]");
             }
         }
+    }
+
+    public static List<int> GaussJordanElimination(Matrix matrix, int augmentedCols = 0) {
+        const double epsilon = 1e-9;
+        List<int> pivots = [];
+        int pivot = 0;
+
+        for (int c = 0; c < matrix.Cols - augmentedCols && pivot < matrix.Rows; c++) {
+            int best = pivot;
+
+            for (int r = pivot + 1; r < matrix.Rows; r++)
+                if (Math.Abs(matrix[r, c]) > Math.Abs(matrix[best, c]))
+                    best = r;
+            if (Math.Abs(matrix[best, c]) < epsilon)
+                continue;
+            matrix.SwapRows(pivot, best);
+            matrix.ScaleRow(pivot, 1 / matrix[pivot, c]);
+
+            for (int r = 0; r < matrix.Rows; r++) {
+                if (r == pivot)
+                    continue;
+                double factor = matrix[r, c];
+                if (Math.Abs(factor) > epsilon)
+                    matrix.AddRows(r, pivot, -factor);
+            }
+
+            pivots.Add(c);
+            pivot++;
+        }
+
+        return pivots;
     }
 
     public static List<string> ParseLines(string inputPath) {

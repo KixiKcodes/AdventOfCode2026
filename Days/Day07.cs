@@ -28,7 +28,7 @@ class Day07() : Day<List<Location>>(7) {
                 instr = new Instruction.Direct(coord);
             } else if (line.Contains("from")) {
                 Vector2 offset = new(int.Parse(parts[2].Split(',')[0]), int.Parse(parts[2].Split(',')[1]));
-                instr = new Instruction.Relative(offset, parts[4]);
+                instr = new Instruction.Relative(offset, parts[^1]);
             } else if (line.Contains("between")) {
                 instr = new Instruction.Between(parts[3], parts[5]);
             }
@@ -52,11 +52,11 @@ class Day07() : Day<List<Location>>(7) {
                         resolvedLocations.Add(name, direct.Coord);
                         break;
                     case Instruction.Relative relative:
-                        if (resolvedLocations.TryGetValue(relative.From, out var origin))
+                        if (resolvedLocations.TryGetValue(relative.From, out Vector2 origin))
                             resolvedLocations.Add(name, origin + relative.Offset);
                         break;
                     case Instruction.Between between:
-                        if (resolvedLocations.TryGetValue(between.A, out var a) && resolvedLocations.TryGetValue(between.B, out var b))
+                        if (resolvedLocations.TryGetValue(between.A, out Vector2 a) && resolvedLocations.TryGetValue(between.B, out Vector2 b))
                             resolvedLocations.Add(name, (a + b) / 2);
                         break;
                 }
@@ -70,22 +70,23 @@ class Day07() : Day<List<Location>>(7) {
 
     public override object PartTwo(List<Location> equations) {
         List<string> variables = [.. equations
-            .SelectMany(location => location.Instruction switch {
-                Instruction.Direct => new[] { location.Name },
-                Instruction.Relative r => [location.Name, r.From],
-                Instruction.Between b => [location.Name, b.A, b.B],
-                _ => throw new InvalidOperationException()
+            .SelectMany(Location => Location.Instruction switch {
+                Instruction.Direct => new[] { Location.Name },
+                Instruction.Relative r => [Location.Name, r.From],
+                Instruction.Between b => [Location.Name, b.A, b.B],
+                _ => throw new Exception()
             })
             .Where(name => !resolvedLocations.ContainsKey(name))
-            .Distinct()];
+            .Distinct()
+        ];
         int rows = equations.Count;
         int cols = variables.Count;
         Matrix matrix = new(rows, cols + 2);
 
         matrix.AddTerm = (row, name, coefficient) => {
-            if (resolvedLocations.TryGetValue(name, out var pos)) {
-                matrix[row, cols] -= coefficient * (double)pos.X;
-                matrix[row, cols + 1] -= coefficient * (double)pos.Y;
+            if (resolvedLocations.TryGetValue(name, out Vector2 point)) {
+                matrix[row, cols] -= coefficient * (double)point.X;
+                matrix[row, cols + 1] -= coefficient * (double)point.Y;
             } else {
                 matrix[row, variables.IndexOf(name)] += coefficient;
             }
@@ -114,9 +115,7 @@ class Day07() : Day<List<Location>>(7) {
             }
         }
 
-        //matrix.Print();
         List<int> pivots = GaussJordanElimination(matrix, 2);
-        //matrix.Print();
 
         int targetCol = variables.IndexOf("X");
         int targetRow = pivots.IndexOf(targetCol);
@@ -124,36 +123,5 @@ class Day07() : Day<List<Location>>(7) {
         int y = (int)Math.Round(matrix[targetRow, cols + 1]);
 
         return $"{x},{y}";
-    }
-
-    public static List<int> GaussJordanElimination(Matrix matrix, int augmentedCols = 0) {
-        const double epsilon = 1e-9;
-        List<int> pivots = [];
-        int pivot = 0;
-
-        for (int c = 0; c < matrix.Cols - augmentedCols && pivot < matrix.Rows; c++) {
-            int best = pivot;
-
-            for (int r = pivot + 1; r < matrix.Rows; r++)
-                if (Math.Abs(matrix[r, c]) > Math.Abs(matrix[best, c]))
-                    best = r;
-            if (Math.Abs(matrix[best, c]) < epsilon)
-                continue;
-            matrix.SwapRows(pivot, best);
-            matrix.ScaleRow(pivot, 1 / matrix[pivot, c]);
-
-            for (int r = 0; r < matrix.Rows; r++) {
-                if (r == pivot)
-                    continue;
-                double factor = matrix[r, c];
-                if (Math.Abs(factor) > epsilon)
-                    matrix.AddRows(r, pivot, -factor);
-            }
-
-            pivots.Add(c);
-            pivot++;
-        }
-
-        return pivots;
     }
 }
