@@ -94,7 +94,6 @@ class Day06() : Day<Dictionary<int, HashSet<int>>>(6) {
                 int offsetY = 30 - y1;
                 if (x2 + offsetX == 29 && y2 + offsetY == 59 && x3 + offsetX == 56 && y3 + offsetY == 35)
                     return $"{x2026 + offsetX},{y2026 + offsetY}";
-
             }
         }
 

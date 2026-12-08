@@ -23,6 +23,7 @@ class Program {
             4 => new Days.Day04(),
             5 => new Days.Day05(),
             6 => new Days.Day06(),
+            7 => new Days.Day07(),
             // Add days: XX => new Days.DayXX()
             _ => null
         };
