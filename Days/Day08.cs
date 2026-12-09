@@ -13,7 +13,7 @@ class Day08() : Day<(string seed, int start, int length)>(8) {
     }
 
     public override object PartOne((string seed, int start, int length) info) {
-        int requiredLength = info.start + info.length;
+        int requiredLength = info.start - 1 + info.length;
         string extendedSeed = info.seed;
         int appendLength = 1;
         int currentIndex = 0;
@@ -23,7 +23,7 @@ class Day08() : Day<(string seed, int start, int length)>(8) {
             extendedSeed = $"{extendedSeed}{appendString}";
             currentIndex++;
             appendLength++;
-        }
+        } 
 
         return extendedSeed.Substring(info.start - 1, info.length);
     }
@@ -33,17 +33,15 @@ class Day08() : Day<(string seed, int start, int length)>(8) {
         char[] password = new char[info.length];
 
         for (int i = 0; i < password.Length; i++) {
-            long index = trueStart + i;
-            while (index >= info.seed.Length) {
-                long offset = index - info.seed.Length;
-                long interation = (long)Math.Ceiling((Math.Sqrt(8.0 * (offset + 1) + 1) - 1) / 2);
-                long appendStart = info.seed.Length + interation * (interation - 1) / 2;
-                long localIndex = index - appendStart;
+            long passIndex = trueStart + i;
+            while (passIndex >= info.seed.Length) {
+                long iteration = (long)Math.Ceiling((Math.Sqrt(8 * (passIndex - info.seed.Length + 1) + 1) - 1) / 2);
+                long appendIndex = passIndex - (info.seed.Length + iteration * (iteration - 1) / 2);
 
-                index = 2 * interation - 2 - localIndex;
+                passIndex = 2 * iteration - 2 - appendIndex;
             }
 
-            password[i] = info.seed[(int)index];
+            password[i] = info.seed[(int)passIndex];
         }
 
         return new string(password);
