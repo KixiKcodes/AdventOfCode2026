@@ -4,6 +4,8 @@ public static class Utils {
     public readonly record struct Position(int R, int C) {
         public static Position operator +(Position a, Position b) =>
             new(a.R + b.R, a.C + b.C);
+        public static Position operator -(Position a) =>
+            new(-a.R, -a.C);
     }
 
     public readonly struct Positions {
@@ -44,6 +46,12 @@ public static class Utils {
                     cells[r, c] = converter(lines[r][c]);
         }
 
+        private Grid(T[,] cells) {
+            this.cells = cells;
+            Height = cells.GetLength(0);
+            Width = cells.GetLength(1);
+        }
+
         public T this[int row, int col] {
             get => cells[row, col];
             set => cells[row, col] = value;
@@ -51,6 +59,10 @@ public static class Utils {
 
         public bool IsInBounds(Position pos) {
             return pos.R >= 0 && pos.R < Height && pos.C >= 0 && pos.C < Width;
+        }
+
+        public Grid<T> Copy() {
+            return new((T[,])cells.Clone());
         }
 
         public void Print() {

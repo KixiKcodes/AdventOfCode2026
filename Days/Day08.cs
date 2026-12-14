@@ -23,7 +23,7 @@ class Day08() : Day<(string seed, int start, int length)>(8) {
             extendedSeed = $"{extendedSeed}{appendString}";
             currentIndex++;
             appendLength++;
-        } 
+        }
 
         return extendedSeed.Substring(info.start - 1, info.length);
     }
