@@ -26,7 +26,7 @@ class Day09() : Day<Grid<char>>(9) {
         return new(ParseLines(InputFile), c => c);
     }
 
-    private long CalcuatePrintingTime(Grid<char> mainboard) {
+    private long CalculatePrintingTime(Grid<char> mainboard) {
         long result = 0;
         for (int r = 0; r < mainboard.Height; r++) {
             for (int c = 0; c < mainboard.Width; c++) {
@@ -61,7 +61,6 @@ class Day09() : Day<Grid<char>>(9) {
                         }
                         candidates.RemoveWhere(tile => TileConnections[tile].Contains(side) != required);
                     }
-
                     if (candidates.Count != 1)
                         continue;
                     mainboard[r, c] = candidates.First();
@@ -73,12 +72,11 @@ class Day09() : Day<Grid<char>>(9) {
                 break;
         }
 
-        return CalcuatePrintingTime(mainboard);
+        return CalculatePrintingTime(mainboard);
     }
 
     public override object PartTwo(Grid<char> mainboard) {
         int tileCount = 0;
-
         for (int r = 0; r < mainboard.Height; r++)
             for (int c = 0; c < mainboard.Width; c++)
                 if (mainboard[r, c] != '#')
@@ -107,7 +105,6 @@ class Day09() : Day<Grid<char>>(9) {
                     char tile = board[p.R, p.C];
                     if (tile is '#' or '.')
                         return null;
-
                     HashSet<Position> connections = TileConnections[tile];
                     if (!connections.Contains(-direction))
                         return null;
@@ -119,16 +116,14 @@ class Day09() : Day<Grid<char>>(9) {
                 }
             }
 
-            Position pos = new(index / board.Width, index % board.Width);
-            HashSet<char> candidates = [.. TilePrintTimes.Keys];
-
+            Position currentPos = new(index / board.Width, index % board.Width);
+            HashSet<char> candidates = [.. TileConnections.Keys.Where(t => t != '#')];
             foreach (Position side in Positions.CardinalPositions) {
-                Position neighbor = pos + side;
+                Position neighbor = currentPos + side;
                 bool required = false;
 
-                if (board.IsInBounds(neighbor)) {
-                    char neighborTile = board[neighbor.R, neighbor.C];
-
+                if (mainboard.IsInBounds(neighbor)) {
+                    char neighborTile = mainboard[neighbor.R, neighbor.C];
                     if (neighborTile == '.')
                         continue;
                     required = TileConnections[neighborTile].Contains(-side);
@@ -138,7 +133,7 @@ class Day09() : Day<Grid<char>>(9) {
 
             foreach (char candidate in candidates) {
                 Grid<char> attempt = board.Copy();
-                attempt[pos.R, pos.C] = candidate;
+                attempt[currentPos.R, currentPos.C] = candidate;
                 PartOne(attempt);
                 bool earlyLoop = false;
                 HashSet<Position> seen = [];
@@ -197,6 +192,6 @@ class Day09() : Day<Grid<char>>(9) {
         Grid<char> solved = Solve(mainboard, 0) ?? throw new Exception("No solution found.");
         //solved.Print();
 
-        return CalcuatePrintingTime(solved);
+        return CalculatePrintingTime(solved);
     }
 }
