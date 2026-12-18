@@ -18,11 +18,10 @@ class Day10() : Day<List<List<Grid<char>>>>(10) {
                 }
                 continue;
             }
-
             currentRegion.Add(line);
         }
 
-        if (currentRegion.Count > 0)
+        if (currentRegion.Count > 0) 
             regionLines.Add(currentRegion);
 
         foreach (List<string> region in regionLines) {
@@ -48,10 +47,10 @@ class Day10() : Day<List<List<Grid<char>>>>(10) {
         foreach (var region in regions) {
             List<int> minimumSteps = [];
 
-            foreach(var maze in region) {
+            foreach (var maze in region) {
                 Position start = new(1, 1);
                 Position goal = new(maze.Height - 2, maze.Width - 2);
-                Queue<(Position, int steps)> queue = [];
+                Queue<(Position, int)> queue = [];
                 HashSet<Position> seen = [];
 
                 queue.Enqueue((start, 0));
@@ -94,7 +93,6 @@ class Day10() : Day<List<List<Grid<char>>>>(10) {
                 for (int r = 0; r < maze.Height; r++)
                     for (int c = 0; c < maze.Width; c++)
                         map[r, c] = int.MaxValue;
-
                 Queue<Position> queue = [];
                 queue.Enqueue(goal);
                 map[goal.R, goal.C] = 0;
